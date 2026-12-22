@@ -1,0 +1,6 @@
+{
+  "name": "ClipCut — Local Video Clipper",
+  "description": "Clip local video files directly in your browser using FFmpeg WebAssembly with precise start/end controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
