@@ -3,7 +3,7 @@ import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { Worker } from 'bullmq';
-import IORedis from 'ioredis';
+import { Redis } from 'ioredis';
 import {
   buildSafeRevisionOutputKey,
   resolveOutputDimensions,
@@ -30,7 +30,7 @@ const FFMPEG_PATH = process.env.FFMPEG_PATH?.trim() || 'ffmpeg';
 const WORKER_CONCURRENCY = Math.max(1, Math.min(8, Number(process.env.WORKER_CONCURRENCY) || 1));
 const JOB_TTL_SECONDS = Math.max(3600, (Number(process.env.ARTIFACT_TTL_HOURS) || 24) * 3600);
 
-const redis = new IORedis(REDIS_URL, { maxRetriesPerRequest: null });
+const redis = new Redis(REDIS_URL, { maxRetriesPerRequest: null });
 
 interface RenderJobData {
   jobId: string;

@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { Queue } from 'bullmq';
-import IORedis from 'ioredis';
+import { Redis } from 'ioredis';
 import { z } from 'zod';
 import {
   ClipManifestSchema,
@@ -27,7 +27,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST?.trim() || '0.0.0.0';
 const JOB_TTL_SECONDS = Math.max(3600, (Number(process.env.ARTIFACT_TTL_HOURS) || 24) * 3600);
 
-const redis = new IORedis(REDIS_URL, { maxRetriesPerRequest: null });
+const redis = new Redis(REDIS_URL, { maxRetriesPerRequest: null });
 const renderQueue = new Queue(RENDER_QUEUE_NAME, { connection: redis });
 
 export interface StoredJobRecord {

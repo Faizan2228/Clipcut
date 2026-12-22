@@ -178,8 +178,13 @@ function runHeuristicShotIntelligence(
     let focusX = shot.focusX;
     let offsetY = shot.offsetY;
 
-    // Low-confidence / no-face fallback routing prevents parking on shoulders.
-    if (conf !== undefined && conf < 0.32) {
+    if (shot.shotType === 'glitch_intro') {
+      shotType = 'glitch_intro';
+      if (idx === 0) {
+        introFlagged = true;
+        recommendedIntroTrimSec = Math.min(2.0, Math.max(0.2, shot.endSec - shot.startSec));
+      }
+    } else if (conf !== undefined && conf < 0.32) {
       shotType = shot.layout === 'screen_plus_face' ? 'slides_or_chart' : 'no_face_broll';
       if (shotPlan.lowConfidenceFallback === 'blur-fit') {
         nextLayout = 'blur_fit';
@@ -201,11 +206,6 @@ function runHeuristicShotIntelligence(
       shotType = 'no_face_broll';
     } else {
       shotType = 'talking_head';
-    }
-
-    if (idx === 0 && shotType === 'glitch_intro') {
-      introFlagged = true;
-      recommendedIntroTrimSec = Math.min(2.0, Math.max(0.2, shot.endSec - shot.startSec));
     }
 
     // Clamp crop window cleanly for non-manual shots.
